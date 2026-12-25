@@ -852,6 +852,7 @@ export default function WeeklyCube() {
             WebkitMaskImage:
               "linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
           }}
+          
         >
           <div
             className={`absolute inset-0 bg-black transition-opacity duration-700 ${
