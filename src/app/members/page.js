@@ -6,7 +6,7 @@ export const metadata = {
     canonical: "https://ietebit.com/members",
   },
   robots: {
-    index: process.env.SEO_INDEXING_ENABLED === "true",
+    index: process.env.SEO_INDEXING_ENABLED !== "false",
     follow: true,
   },
 };

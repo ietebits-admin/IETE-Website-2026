@@ -1574,7 +1574,7 @@ export const metadata = {
   },
 
   robots: {
-    index: process.env.SEO_INDEXING_ENABLED === "true",
+    index: process.env.SEO_INDEXING_ENABLED !== "false",
     follow: true,
   },
 };
