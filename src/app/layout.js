@@ -56,6 +56,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.ietebit.com"),
+
   title: {
     default: "IETE Students' Forum | BIT Sindri",
     template: "%s | IETE-SF BIT Sindri",
@@ -64,13 +66,11 @@ export const metadata = {
   description:
     "Official website of IETE Students' Forum, BIT Sindri. Discover our events, technical initiatives, innovations, student community and activities in electronics and technology.",
 
-    applicationName: "IETE Students' Forum, BIT Sindri",
+  applicationName: "IETE Students' Forum, BIT Sindri",
 
- icons: {
-  icon: "/iete-logo.svg",
-  shortcut: "/iete-logo.svg",
-  apple: "/iete-favicon.png",
-},
+  // No "icons" here: Next.js picks up app/favicon.ico,
+  // app/icon.png and app/apple-icon.png automatically.
+
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -87,10 +87,11 @@ export const metadata = {
       "Official platform of IETE-SF, BIT Sindri. Discover technology, innovation and student initiatives.",
   },
 
-robots: {
-  index: process.env.SEO_INDEXING_ENABLED === "true",
-  follow: true,
-},
+  robots: {
+    // Indexed unless you explicitly set SEO_INDEXING_ENABLED=false
+    index: process.env.SEO_INDEXING_ENABLED !== "false",
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -99,27 +100,25 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${manrope.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
-     <body className="min-h-full antialiased">
+      <body className="min-h-full antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "IETE Students' Forum, BIT Sindri",
+              alternateName: "IETE-SF",
+              url: "https://www.ietebit.com",
+              logo: "https://www.ietebit.com/iete-favicon.png",
+              description:
+                "The official website of IETE Students' Forum, BIT Sindri, showcasing student activities, technical events, innovation and initiatives in electronics and technology.",
+            }),
+          }}
+        />
 
-  <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "IETE Students' Forum, BIT Sindri",
-        alternateName: "IETE-SF",
-        url: "https://ietebit.com",
-        description:
-          "The official website of IETE Students' Forum, BIT Sindri, showcasing student activities, technical events, innovation and initiatives in electronics and technology.",
-      }),
-    }}
-  />
-
-  <SmoothScroll>
-  {children}
-  </SmoothScroll>
-</body>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
