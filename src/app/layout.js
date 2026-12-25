@@ -67,8 +67,8 @@ export const metadata = {
     applicationName: "IETE Students' Forum, BIT Sindri",
 
  icons: {
-  icon: "/iete-favicon.png",
-  shortcut: "/iete-favicon.png",
+  icon: "/iete-logo.svg",
+  shortcut: "/iete-logo.svg",
   apple: "/iete-favicon.png",
 },
   openGraph: {
